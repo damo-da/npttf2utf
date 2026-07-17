@@ -207,13 +207,13 @@ def convert(unicodestring):
 
     converted = converted.replace('Si', 'I')  # Si in preeti is aadha ka aadha ष, so replace with I which is aadha क्ष
     converted = converted.replace('H`', '1')  # H` is the product of composite nature of unicode ज्ञ
-    converted = converted.replace('b\w', '4')  # b\w means in preeti द halanta ध, so replace the composite
+    converted = converted.replace(r'b\w', '4')  # b\w means in preeti द halanta ध, so replace the composite
     converted = converted.replace('z|', '>')  # composite for श्र
     converted = converted.replace("/'", '?')  # composite for रु
     converted = converted.replace('/"', '¿')  # composite for रू
     converted = converted.replace('Tt', 'Q')  # composite for त्त
-    converted = converted.replace('b\lj', 'lå')  # composite for द्वि
-    converted = converted.replace('b\j', 'å')  # composite for द्व
+    converted = converted.replace(r'b\lj', 'lå')  # composite for द्वि
+    converted = converted.replace(r'b\j', 'å')  # composite for द्व
     converted = converted.replace('0f\\', '0')  # composite for ण् to get the aadha ण in say गण्डक
     converted = converted.replace('`\\', '~')  # composite for aadha ञ्
     return converted
